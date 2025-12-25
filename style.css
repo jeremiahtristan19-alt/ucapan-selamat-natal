@@ -1,0 +1,130 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom, #87CEEB, #FFFFFF);
+    color: #333;
+    overflow: hidden;
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.snowflake {
+    position: absolute;
+    top: -10px;
+    color: #FFF;
+    font-size: 1em;
+    user-select: none;
+    pointer-events: none;
+    animation: fall linear infinite;
+}
+
+.snowflake:nth-child(odd) {
+    animation-duration: 10s;
+    animation-delay: -5s;
+}
+
+.snowflake:nth-child(even) {
+    animation-duration: 15s;
+    animation-delay: -10s;
+}
+
+.falling-photo {
+    position: absolute;
+    top: -150px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    animation: fall linear infinite;
+}
+
+.falling-photo:nth-child(odd) {
+    animation-duration: 20s;
+    animation-delay: -5s;
+}
+
+.falling-photo:nth-child(even) {
+    animation-duration: 25s;
+    animation-delay: -10s;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+.photo-container {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.photo {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #FFF;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+.hat {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 40px;
+    background: linear-gradient(to bottom, #FF0000, #FFFFFF);
+    border-radius: 50% 50% 0 0;
+    border: 2px solid #000;
+}
+
+.hat::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 20px;
+    background: #FFFFFF;
+    border-radius: 50%;
+    border: 2px solid #000;
+}
+
+h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    background: linear-gradient(90deg, #FF0000, #FFFFFF, #FF0000, #FFFFFF);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: candyCane 2s linear infinite;
+}
+
+@keyframes candyCane {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+p {
+    font-size: 1.5em;
+    max-width: 600px;
+    line-height: 1.6;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
